@@ -8,3 +8,5 @@ sys.fpc.tu.disabled=0
 
 # USB
 vendor.usb.product_string=Xiaomi Mi 5
+
+

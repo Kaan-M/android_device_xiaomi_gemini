@@ -18,10 +18,13 @@
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/xiaomi/gemini/gemini-vendor.mk)
 
+# Prebuilt kernel
+PRODUCT_COPY_FILES += \
+    device/xiaomi/gemini/prebuilt/kernel:kernel
+
 # Local overlays
 DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage
+    $(LOCAL_PATH)/overlay
 
 # Inherit from msm8996-common
 $(call inherit-product, device/xiaomi/msm8996-common/msm8996.mk)
@@ -63,18 +66,13 @@ PRODUCT_COPY_FILES += \
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/msm8996 \
+    hardware/qcom-caf/msm8996/display \
     $(LOCAL_PATH)
 
 # TFA calibration
 PRODUCT_PACKAGES += \
     tfa-calib
-
-# Touch HAL
-PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.xiaomi
-
-$(call soong_config_set,XIAOMI_TOUCH,KEY_DISABLER_CONTROL_PATH,/proc/touchpanel/capacitive_keys_enable)
-$(call soong_config_set,XIAOMI_TOUCH,KEY_SWAPPER_CONTROL_PATH,/proc/touchpanel/reversed_keys_enable)
 
 # Thermal
 PRODUCT_COPY_FILES += \

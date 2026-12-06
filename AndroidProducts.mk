@@ -14,4 +14,8 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_gemini.mk
+    $(LOCAL_DIR)/gemini.mk
+
+COMMON_LUNCH_CHOICES := \
+    gemini-cur-userdebug \
+    gemini-cur-user
